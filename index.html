@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>lallac — 把身邊的麻煩變成能用的工具</title>
+<meta name="description" content="因為覺得有趣，把身邊真實的問題變成能用的工具。一個持續在解決問題、也記錄自己怎麼想的頁面。">
+<style>
+  :root {
+    --bg: #f7f3ea;
+    --surface: #fffdf8;
+    --surface-2: #f1ece0;
+    --border: #e4dccb;
+    --text: #1f3a5f;
+    --text-muted: #6a7788;
+    --accent: #c2703d;
+    --accent-soft: rgba(194, 112, 61, 0.12);
+    --radius: 14px;
+    --max: 860px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif;
+    line-height: 1.75;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 22px; }
+
+  /* Language toggle */
+  .lang-bar {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(247,243,234,0.85);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+  }
+  .lang-bar .wrap { display: flex; justify-content: flex-end; align-items: center; height: 52px; }
+  .lang-toggle { display: inline-flex; border: 1px solid var(--border); border-radius: 999px; overflow: hidden; }
+  .lang-toggle button {
+    background: transparent; color: var(--text-muted); border: none;
+    padding: 6px 16px; font-size: 13px; cursor: pointer; font-weight: 600;
+    transition: all .15s ease;
+  }
+  .lang-toggle button.active { background: var(--accent); color: #fffdf8; }
+
+  /* Hero */
+  header.hero { padding: 68px 0 40px; }
+  .hero .kicker { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .04em; }
+  .hero h1 { font-size: 2.35rem; line-height: 1.25; margin: 14px 0 18px; letter-spacing: -0.01em; }
+  .hero p.lead { color: var(--text-muted); font-size: 1.08rem; max-width: 620px; }
+
+  section { padding: 34px 0; border-top: 1px solid var(--border); }
+  section h2 { font-size: 1.4rem; margin-bottom: 6px; letter-spacing: -0.01em; }
+  section .section-sub { color: var(--text-muted); font-size: .95rem; margin-bottom: 22px; }
+
+  .prose p { color: var(--text-muted); margin-bottom: 14px; }
+  .prose strong { color: var(--text); font-weight: 600; }
+
+  /* Featured project card */
+  .project {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    padding: 24px;
+    margin-bottom: 18px;
+  }
+  .project .tag {
+    display: inline-block; font-size: 12px; font-weight: 600;
+    color: var(--accent); background: var(--accent-soft);
+    padding: 3px 10px; border-radius: 999px; margin-bottom: 12px;
+  }
+  .project h3 { font-size: 1.18rem; margin-bottom: 12px; }
+  .project .qa { margin-bottom: 12px; }
+  .project .qa .q { color: var(--text); font-weight: 600; font-size: .92rem; margin-bottom: 3px; }
+  .project .qa .a { color: var(--text-muted); font-size: .95rem; }
+  .project .links { margin-top: 16px; display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: .88rem; font-weight: 600; text-decoration: none;
+    padding: 8px 16px; border-radius: 9px; transition: all .15s ease;
+  }
+  .btn-primary { background: var(--accent); color: #fffdf8; }
+  .btn-primary:hover { opacity: .88; }
+  .btn-ghost { border: 1px solid var(--border); color: var(--text-muted); }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+
+  /* Small projects */
+  .small-list { display: grid; gap: 12px; }
+  .small {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 16px;
+    background: var(--surface); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 18px;
+    text-decoration: none;
+  }
+  .small:hover { border-color: var(--accent); }
+  .small .s-name { color: var(--text); font-weight: 600; font-size: .98rem; }
+  .small .s-desc { color: var(--text-muted); font-size: .9rem; margin-top: 2px; }
+  .small .s-arrow { color: var(--text-muted); flex-shrink: 0; font-size: 1.1rem; }
+
+  /* Contact */
+  .contact a { color: var(--accent); text-decoration: none; font-weight: 600; }
+  .contact a:hover { text-decoration: underline; }
+
+  footer { padding: 40px 0 60px; color: var(--text-muted); font-size: .82rem; text-align: center; }
+
+  [data-lang-en] { display: none; }
+  html[data-active-lang="en"] [data-lang-en] { display: block; }
+  html[data-active-lang="en"] [data-lang-zh] { display: none; }
+  html[data-active-lang="en"] span[data-lang-en] { display: inline; }
+  span[data-lang-zh], span[data-lang-en] { display: inline; }
+  html[data-active-lang="en"] span[data-lang-zh] { display: none; }
+  html:not([data-active-lang="en"]) span[data-lang-en] { display: none; }
+
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 1.85rem; }
+    section { padding: 28px 0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="lang-bar">
+  <div class="wrap">
+    <div class="lang-toggle" role="group" aria-label="Language">
+      <button id="btn-zh" class="active" onclick="setLang('zh')">中文</button>
+      <button id="btn-en" onclick="setLang('en')">EN</button>
+    </div>
+  </div>
+</div>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker" data-lang-zh>作品與紀錄</div>
+    <div class="kicker" data-lang-en>Work &amp; Notes</div>
+
+    <h1 data-lang-zh>有趣的契機，<br>生活中的麻煩就打造工具解決吧。</h1>
+    <h1 data-lang-en>I turn real problems around me<br>into tools that actually get used.</h1>
+
+    <p class="lead" data-lang-zh>因為我或身邊的人感到困擾而創造了各種系統工具，<br>這不只是作品集，也是自己怎麼拆解問題、發揮創意以及做決定的紀錄。</p>
+    <p class="lead" data-lang-en>Everything here started because someone — often me — ran into a real problem, and I couldn't help wanting to solve it. Less a portfolio than a record of how I break problems down, get a little creative, and make decisions.</p>
+  </div>
+</header>
+
+<!-- WHY -->
+<section>
+  <div class="wrap prose">
+    <h2 data-lang-zh>為什麼做這些</h2>
+    <h2 data-lang-en>Why I build these</h2>
+    <div class="section-sub" data-lang-zh>事實上是因為有趣，<br>也因為身邊真的有問題等著被解決。</div>
+    <div class="section-sub" data-lang-en>Because it's fun, and because the problems around me are real.</div>
+
+    <div data-lang-zh>
+      <p>這些工具都有一個共同點：它們在解決一個真實的生活問題。上課點名太難登記、家族旅遊每次都要重複發布資訊、線上課程散落各處買了又忘、想存錢卻缺乏動力、密碼多到記不住。<br><br>這些不是假想的題目，是我或身邊的人每天在困擾的小事。</p>
+      <p><strong>「這個問題應該可以運用某個工具解決吧？」</strong></p>
+      <p>看到一個麻煩，我會忍不住去想：這件事能不能用一套系統讓它變簡單？<br>用解謎的想法打造出每一個系統，起點都是因為有趣，進而創造出這麼多工具。</p>
+      <p>這些工具除了能用，也在乎使用者的感受——讓認真的人不用費心、讓長輩不用學就會用、省了一點腦袋的空間。<br>只要這個系統真的讓某個人的生活變好一點，即使只使用了一次也達到它的使命了。</p>
+    </div>
+    <div data-lang-en>
+      <p>Almost everything I build shares one trait: it solves a real, everyday problem. Attendance was painful to track by hand. Family trips meant re-announcing the same details every time. Online courses were scattered and re-bought by accident. Saving money lacked motivation. There were too many passwords to remember. These aren't invented exercises — they're things I or the people around me deal with daily.</p>
+      <p><strong>"There's probably a tool that could fix this."</strong> <p>That's the thought I keep having. I see a hassle and can't help asking whether a small system could make it simple — and then I start building. I treat each one like a puzzle to solve, and the starting point is always because it's fun.</p>
+      <p>Many of these tools go beyond "it works." They care about how it feels to use — sparing the conscientious from busywork, being usable by elders without instruction, freeing up a little space in your head. If a system genuinely makes someone's life a little better — even if it's only used once — it has done its job.</p>
+    </div>
+  </div>
+</section>
+
+<!-- HOW I WORK -->
+<section>
+  <div class="wrap prose">
+    <h2 data-lang-zh>如何打造工具</h2>
+    <h2 data-lang-en>How I work</h2>
+
+    <div data-lang-zh>
+      <p>我最擅長的不是把程式碼從零手敲出來，而是<strong>把一個模糊的問題拆解清楚</strong>：誰會用、他真正需要什麼、什麼該做、什麼不該做。我習慣從使用者的角色出發設計——管理員需要什麼、一般使用者只需要什麼——再決定系統該長什麼樣子。</p>
+      <p>實作上大量借助 AI 加速，面對 AI 的答案我會不斷追根究底，直到我讀得懂它產出的東西、判斷得了好壞、也可以修改不滿意的地方。哪個資料庫適合、規則放程式碼還是資料庫、要不要做帳號登入——這些決定是我做的，AI 協助我把決定快速變成成品。</p>
+      <p>我相信好系統的標準不是功能最多，而是<strong>剛好解決問題</strong>，<br>很多時候「只做這個就夠了」比「什麼都要」更重要。</p>
+    </div>
+    <div data-lang-en>
+      <p>What I'm best at isn't writing code from a blank page — it's <strong>breaking a vague problem into something clear</strong>: who uses it, what they actually need, what to build, and what to leave out. I design from the user's role first — what an admin needs versus what an ordinary user needs — and let that shape the system.</p>
+      <p>For implementation I lean heavily on AI to move fast, but I don't just paste what it gives me — I keep digging until I can read it, judge whether it's any good, and change it. Which datastore fits, whether a rule belongs in code or the database, whether to build accounts at all — those decisions are mine. AI is the tool that turns them into a working product quickly.</p>
+      <p>I believe a good system isn't the one with the most features — it's the one that <strong>solves the problem and no more</strong>. Often, deciding what <em>not</em> to build is the harder and more important call.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURED -->
+<section>
+  <div class="wrap">
+    <h2 data-lang-zh>主要專案</h2>
+    <h2 data-lang-en>Featured projects</h2>
+    <div class="section-sub" data-lang-zh>三個各自展現不同的思考：業務規則、架構取捨、資安設計。</div>
+    <div class="section-sub" data-lang-en>Three projects, three kinds of thinking: business rules, architecture trade-offs, and security design.</div>
+
+    <!-- Project 1: Attendance -->
+    <div class="project">
+      <span class="tag" data-lang-zh>真實使用中 · 業務規則</span>
+      <span class="tag" data-lang-en>In production · Business rules</span>
+      <h3 data-lang-zh>課程簽到系統</h3>
+      <h3 data-lang-en>Class Attendance System</h3>
+
+      <div data-lang-zh>
+        <div class="qa"><div class="q">為什麼做</div><div class="a">手動點名對老師和認真的學生都是負擔。我想要一套系統，讓沒有人需要額外費心記錄，也讓沒有人可以偷偷翹課不被發現。</div></div>
+        <div class="qa"><div class="q">怎麼想</div><div class="a">全班一起討論出來的規則；我負責設計——例如：「管理員需要什麼功能」和「學員只需要什麼功能」，再想同一條規則怎麼呈現最好（是鎖定帳號、還是限制，哪種對使用者比較合理）。</div></div>
+        <div class="qa"><div class="q">結果</div><div class="a">真實運作中，約 10 名學生、2 名老師，涵蓋實體與線上兩種課。曠課、連續請假等規則由系統自動判定，老師只需在異常時介入。</div></div>
+      </div>
+      <div data-lang-en>
+        <div class="qa"><div class="q">Why</div><div class="a">Manual roll-call is a burden for teachers and conscientious students alike. I wanted a system where no one has to do extra bookkeeping, and no one can quietly skip class and go unnoticed.</div></div>
+        <div class="qa"><div class="q">How I thought about it</div><div class="a">The rules were worked out by the whole class together; my part was the design — thinking separately about "what an admin needs" versus "what a student only needs," then how best to express a rule (lock the account, or just restrict it — which is more reasonable for the user).</div></div>
+        <div class="qa"><div class="q">Result</div><div class="a">In real use with ~10 students and 2 teachers, across in-person and online sessions. Absence and consecutive-leave rules are applied automatically; teachers only step in for exceptions.</div></div>
+      </div>
+      <div class="links">
+        <a class="btn btn-primary case-study" data-href-zh="https://github.com/lallalin0404/attendance-system/blob/main/README.md" data-href-en="https://github.com/lallalin0404/attendance-system/blob/main/README.en.md" href="https://github.com/lallalin0404/attendance-system/blob/main/README.md" target="_blank" rel="noopener"><span data-lang-zh>看完整 case study</span><span data-lang-en>Read the case study</span> →</a>
+        <a class="btn btn-ghost" href="https://github.com/lallalin0404/attendance-system" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <!-- Project 2: Family Trip -->
+    <div class="project">
+      <span class="tag" data-lang-zh>架構取捨</span>
+      <span class="tag" data-lang-en>Architecture trade-offs</span>
+      <h3 data-lang-zh>家族旅遊資訊站</h3>
+      <h3 data-lang-en>Family Trip Info Board</h3>
+
+      <div data-lang-zh>
+        <div class="qa"><div class="q">為什麼做</div><div class="a">我有個大家庭，每次出遊都是我規劃的，其他人只要跟著走就好。因此要一直重複發布「今天去哪、誰坐哪台車、睡哪間房」太麻煩了。如果有一套系統，大家打開就看到最新資訊，一切都簡單了——以後跟朋友出去也能用。</div></div>
+        <div class="qa"><div class="q">遇到的問題 &amp; 怎麼解</div><div class="a">一開始每個區塊都是展開的，我自己用的時候發現每次都要一直往下滑太麻煩，就把區塊改成可折疊。後來又加了「點自己名字就標出你的房間和車」——這是當初沒想到、用了之後才發現能讓大家更快找到自己、也更有專屬感的設計。</div></div>
+        <div class="qa"><div class="q">關鍵決策</div><div class="a">一開始就知道要上雲端（家人得在各自手機看到同一份資料），但開發時刻意先用本地端做，比較快速也簡單。因為把資料存取獨立成一層，之後把雲端疊上去幾乎不用改動畫面。考量後選擇不做帳號登入——管理麻煩、又要負保護家人帳號的資安責任，只需要讓每趟旅程用獨立連結分享當次畫面就夠了。</div></div>
+      </div>
+      <div data-lang-en>
+        <div class="qa"><div class="q">Why</div><div class="a">I have a big family, and I'm always the one organizing trips while everyone follows along. Constantly re-announcing "where we're going, which car you're in, which room you're sleeping in" was a hassle. With one system, everyone just opens a link and sees the latest — and I can reuse it for trips with friends later.</div></div>
+        <div class="qa"><div class="q">A problem &amp; how I solved it</div><div class="a">At first every section was expanded, and using it myself I found the endless scrolling annoying — so I made the sections collapsible. Later I added "tap your own name to highlight your room and car" — something I hadn't planned, but that turned out to help everyone find themselves faster and feel a sense of "this is mine."</div></div>
+        <div class="qa"><div class="q">Key decisions</div><div class="a">I knew from the start it needed the cloud (family view the same data on their own phones), but I deliberately built on local storage first because it was simplest. By isolating data access into one layer, stacking the cloud on later required almost no change to the views. I also chose not to build accounts — they're a management burden and a security responsibility for family members' logins, and since this is just a display, a per-trip share link is enough.</div></div>
+      </div>
+      <div class="links">
+        <a class="btn btn-primary case-study" data-href-zh="https://github.com/lallalin0404/travel_agent/blob/main/README.md" data-href-en="https://github.com/lallalin0404/travel_agent/blob/main/README.en.md" href="https://github.com/lallalin0404/travel_agent/blob/main/README.md" target="_blank" rel="noopener"><span data-lang-zh>看完整 case study</span><span data-lang-en>Read the case study</span> →</a>
+        <a class="btn btn-ghost" href="https://github.com/lallalin0404/travel_agent" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+    <!-- Project 3: Vault -->
+    <div class="project">
+      <span class="tag" data-lang-zh>資安設計</span>
+      <span class="tag" data-lang-en>Security design</span>
+      <h3 data-lang-zh>本地加密密碼庫</h3>
+      <h3 data-lang-en>Local Encrypted Password Vault</h3>
+
+      <div data-lang-zh>
+        <div class="qa"><div class="q">為什麼做</div><div class="a">密碼多到記不住，紙本紀錄容易搞丟，但交給雲端服務又不放心。我想要打造一個資料完全握在自己手上、不信任任何伺服器的密碼管理工具。</div></div>
+        <div class="qa"><div class="q">怎麼想</div><div class="a">核心原則是「零信任雲端」：資料永遠加密後才落地，主密碼絕不儲存在任何地方，加密檔只存在本地。安全性來自強加密加上使用者的密碼，而不是靠隱藏實作——所以就算原始碼公開，沒有主密碼一樣打不開。</div></div>
+        <div class="qa"><div class="q">關鍵決策</div><div class="a">用瀏覽器原生加密（AES-256-GCM），金鑰派生對齊 OWASP 建議的迭代次數；密碼驗證用「能不能解密成功」而非明文比對；加上輸錯次數限制與閒置自動鎖定。</div></div>
+      </div>
+      <div data-lang-en>
+        <div class="qa"><div class="q">Why</div><div class="a">Too many passwords to remember, but handing them to a cloud service didn't sit right. I wanted a manager where the data stays entirely in my own hands, trusting no server.</div></div>
+        <div class="qa"><div class="q">How I thought about it</div><div class="a">The core principle is "zero-trust cloud": data is only ever written to disk encrypted, the master password is never stored anywhere, and the encrypted file lives only on the device. Security comes from strong encryption plus the user's password, not from hiding the implementation — so even with the source public, it can't be opened without the master password.</div></div>
+        <div class="qa"><div class="q">Key decisions</div><div class="a">Native browser crypto (AES-256-GCM), key derivation aligned with OWASP's recommended iteration count, password verification by "does it decrypt" rather than plaintext comparison, plus failed-attempt limits and idle auto-lock. I tuned the balance of these trade-offs project by project.</div></div>
+      </div>
+      <div class="links">
+        <a class="btn btn-primary case-study" data-href-zh="https://github.com/lallalin0404/vault-guard/blob/main/README.md" data-href-en="https://github.com/lallalin0404/vault-guard/blob/main/README.en.md" href="https://github.com/lallalin0404/vault-guard/blob/main/README.md" target="_blank" rel="noopener"><span data-lang-zh>看完整 case study</span><span data-lang-en>Read the case study</span> →</a>
+        <a class="btn btn-ghost" href="https://github.com/lallalin0404/vault-guard" target="_blank" rel="noopener">GitHub</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- OTHER PROJECTS -->
+<section>
+  <div class="wrap">
+    <h2 data-lang-zh>其他專案</h2>
+    <h2 data-lang-en>Other projects</h2>
+    <div class="section-sub" data-lang-zh>同樣是為了解決真實生活問題而做的小工具。</div>
+    <div class="section-sub" data-lang-en>Smaller tools, all built to solve a real-life problem.</div>
+
+    <div class="small-list">
+      <a class="small" href="https://github.com/lallalin0404/weekly-gazette" target="_blank" rel="noopener">
+        <div>
+          <div class="s-name">Weekly Gazette</div>
+          <div class="s-desc" data-lang-zh>每週生成專屬自己的小報紙，記錄生活，也多認識世界。</div>
+          <div class="s-desc" data-lang-en>Generates a personal little newspaper each week — records life and learns about the world.</div>
+        </div>
+        <div class="s-arrow">→</div>
+      </a>
+      <a class="small" href="https://github.com/lallalin0404/solo-leveling-system" target="_blank" rel="noopener">
+        <div>
+          <div class="s-name">Solo Leveling System</div>
+          <div class="s-desc" data-lang-zh>把日常大小事變成「自我升級」的點數，達標還能獎勵自己，讓日常變有趣。</div>
+          <div class="s-desc" data-lang-en>Turns everyday tasks into "self-leveling" points, with rewards on hitting goals — making daily life a game.</div>
+        </div>
+        <div class="s-arrow">→</div>
+      </a>
+      <a class="small" href="https://github.com/lallalin0404/online_courses_management" target="_blank" rel="noopener">
+        <div>
+          <div class="s-name">Online Courses Manager</div>
+          <div class="s-desc" data-lang-zh>整合散落各平台的線上課程，避免重複購買，也看見自己在自我投資上花了多少錢。</div>
+          <div class="s-desc" data-lang-en>Consolidates courses scattered across platforms — avoids duplicate purchases and shows how much I've invested in myself.</div>
+        </div>
+        <div class="s-arrow">→</div>
+      </a>
+      <a class="small" href="https://github.com/lallalin0404/personal-leave-system" target="_blank" rel="noopener">
+        <div>
+          <div class="s-name">Personal Leave System</div>
+          <div class="s-desc" data-lang-zh>十天一目標的請假系統，讓休息不帶罪惡感，順勢自然地排程。</div>
+          <div class="s-desc" data-lang-en>A "ten days, one goal" leave system — rest without guilt, and let scheduling flow naturally.</div>
+        </div>
+        <div class="s-arrow">→</div>
+      </a>
+      <a class="small" href="https://github.com/lallalin0404/finance-tracker" target="_blank" rel="noopener">
+        <div>
+          <div class="s-name">Finance Tracker</div>
+          <div class="s-desc" data-lang-zh>把存錢和夢想連在一起（短中長期目標），比記帳更有動力；資料本地加密保護隱私。</div>
+          <div class="s-desc" data-lang-en>Ties saving to dreams (short / mid / long-term goals) for real motivation; data is encrypted locally for privacy.</div>
+        </div>
+        <div class="s-arrow">→</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact">
+  <div class="wrap prose">
+    <h2 data-lang-zh>聯絡</h2>
+    <h2 data-lang-en>Contact</h2>
+    <p data-lang-zh>如果這些東西讓你有點好奇，歡迎寫信給我：<a href="mailto:lallac.build@gmail.com">lallac.build@gmail.com</a></p>
+    <p data-lang-en>If any of this made you curious, feel free to reach out: <a href="mailto:lallac.build@gmail.com">lallac.build@gmail.com</a></p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span data-lang-zh>用 HTML、CSS 與一點 JavaScript 手工打造 · 沒有框架</span>
+    <span data-lang-en>Handmade with HTML, CSS and a little JavaScript · no framework</span>
+  </div>
+</footer>
+
+<script>
+  function setLang(lang) {
+    var html = document.documentElement;
+    if (lang === 'en') {
+      html.setAttribute('data-active-lang', 'en');
+      html.setAttribute('lang', 'en');
+    } else {
+      html.removeAttribute('data-active-lang');
+      html.setAttribute('lang', 'zh-Hant');
+    }
+    document.getElementById('btn-zh').classList.toggle('active', lang !== 'en');
+    document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+    // Point each case-study link at the README of the matching language
+    var attr = (lang === 'en') ? 'data-href-en' : 'data-href-zh';
+    document.querySelectorAll('.case-study').forEach(function (a) {
+      var target = a.getAttribute(attr);
+      if (target) a.setAttribute('href', target);
+    });
+    try { localStorage.setItem('preferred-lang', lang); } catch (e) {}
+  }
+  // Restore preference, else follow browser language
+  (function () {
+    var saved = null;
+    try { saved = localStorage.getItem('preferred-lang'); } catch (e) {}
+    if (saved) { setLang(saved); }
+    else if ((navigator.language || '').toLowerCase().indexOf('zh') !== 0) { setLang('en'); }
+  })();
+</script>
+
+</body>
+</html>
