@@ -117,6 +117,24 @@
     .hero h1 { font-size: 1.85rem; }
     section { padding: 28px 0; }
   }
+
+  .attendance-flow { margin: 20px 0 26px; }
+  .attendance-flow h3 { font-size: 1.12rem; margin-bottom: 12px; }
+  .attendance-flow h4 { font-size: 1rem; margin-bottom: 4px; }
+  .attendance-flow p { color: var(--text-muted); margin: 0; font-size: .92rem; }
+  .attendance-flow .box { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; }
+  .attendance-flow .start { border-left: 3px solid var(--accent); }
+  .attendance-flow .arrow { display: grid; place-items: center; height: 28px; color: #96502a; }
+  .attendance-flow .branches { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; list-style: none; }
+  .attendance-flow .branch { display: flex; flex-direction: column; }
+  .attendance-flow .branch > .box { flex: 1; }
+  .attendance-flow .issue { background: var(--surface-2); }
+  .attendance-flow .role + .role { border-top: 1px solid var(--border); margin-top: 8px; padding-top: 8px; }
+  .attendance-flow .kicker { display: block; color: #96502a; font-size: .82rem; font-weight: 600; }
+  .attendance-flow .stack { border-top: 1px solid var(--border); margin-top: 16px; padding-top: 8px; text-align: center; font-size: .85rem; }
+  @media (max-width: 640px) {
+    .attendance-flow .branches { grid-template-columns: 1fr; gap: 18px; }
+  }
 </style>
 </head>
 <body>
@@ -139,7 +157,7 @@
     <h1 data-lang-en>I turn real problems around me<br>into tools that actually get used.</h1>
 
     <p class="lead" data-lang-zh>因為我或身邊的人感到困擾而創造了各種系統工具，<br>這不只是作品集，也是自己怎麼拆解問題、發揮創意以及做決定的紀錄。</p>
-    <p class="lead" data-lang-en>Everything here started because someone — often me — ran into a real problem, and I couldn't help wanting to solve it. Less a portfolio than a record of how I break problems down, get a little creative, and make decisions.</p>
+    <p class="lead" data-lang-en>Everything here started because someone — mostly me — ran into a real problem, and I couldn't help wanting to solve it. Less a portfolio than a record of how I break problems down, get a little creative, and make decisions.</p>
   </div>
 </header>
 
@@ -152,33 +170,134 @@
     <div class="section-sub" data-lang-en>Because it's fun, and because the problems around me are real.</div>
 
     <div data-lang-zh>
-      <p>這些工具都有一個共同點：它們在解決一個真實的生活問題。上課點名太難登記、家族旅遊每次都要重複發布資訊、線上課程散落各處買了又忘、想存錢卻缺乏動力、密碼多到記不住。<br><br>這些不是假想的題目，是我或身邊的人每天在困擾的小事。</p>
-      <p><strong>「這個問題應該可以運用某個工具解決吧？」</strong></p>
+      <p>這些工具都有一個共同點：它們在解決一個真實的生活問題。上課點名太難登記、家族旅遊每次都要重複發布資訊、線上課程散落各處買了又忘、時間流逝卻感覺自己沒有成長、密碼多到記不住。<br><br>這些不是假想的題目，是我或身邊的人每天在困擾的小事。</p>
+      <p><em>「這個問題應該可以運用某個工具解決吧？」</em></p>
       <p>看到一個麻煩，我會忍不住去想：這件事能不能用一套系統讓它變簡單？<br>用解謎的想法打造出每一個系統，起點都是因為有趣，進而創造出這麼多工具。</p>
-      <p>這些工具除了能用，也在乎使用者的感受——讓認真的人不用費心、讓長輩不用學就會用、省了一點腦袋的空間。<br>只要這個系統真的讓某個人的生活變好一點，即使只使用了一次也達到它的使命了。</p>
+      <p>這些工具除了能用，也在乎使用者的感受——讓認真的人不用費心、讓自己看見了成長、省了一點腦袋的空間。</p>
     </div>
     <div data-lang-en>
-      <p>Almost everything I build shares one trait: it solves a real, everyday problem. Attendance was painful to track by hand. Family trips meant re-announcing the same details every time. Online courses were scattered and re-bought by accident. Saving money lacked motivation. There were too many passwords to remember. These aren't invented exercises — they're things I or the people around me deal with daily.</p>
-      <p><strong>"There's probably a tool that could fix this."</strong> <p>That's the thought I keep having. I see a hassle and can't help asking whether a small system could make it simple — and then I start building. I treat each one like a puzzle to solve, and the starting point is always because it's fun.</p>
-      <p>Many of these tools go beyond "it works." They care about how it feels to use — sparing the conscientious from busywork, being usable by elders without instruction, freeing up a little space in your head. If a system genuinely makes someone's life a little better — even if it's only used once — it has done its job.</p>
+      <p>Almost everything I build shares one trait: it solves a real, everyday problem. Attendance was painful to track by hand. Family trips meant re-announcing the same details every time. Online courses were scattered and re-bought by accident. Time was passing, but I couldn’t see how I was growing. There were too many passwords to remember.</p>
+      <p>These aren't invented exercises — they're things I or the people around me deal with daily.</p>
+      <p><em>“There’s probably a tool that could solve this.”</em></p>
+      <p>That's the thought I keep having. I see a hassle and can't help asking whether a small system could make it simple — and then I start building. I treat each one like a puzzle to solve, and the starting point is always because it's fun.</p>
+      <p>I care about how these tools feel to use. They take some busywork off the people who keep things organized, help me see my own progress, and free up a little mental space.</p>
     </div>
   </div>
 </section>
 
-<!-- HOW I WORK -->
+<!-- HOW I THINK -->
 <section>
   <div class="wrap prose">
-    <h2 data-lang-zh>如何打造工具</h2>
-    <h2 data-lang-en>How I work</h2>
+    <h2 data-lang-zh>如何思考流程</h2>
+    <h2 data-lang-en>How I Think Through a Workflow</h2>
+    <p data-lang-zh>我最擅長的是把一個<strong>模糊的問題拆解清楚</strong>。我習慣<strong>從使用者的角色出發設計</strong>——管理員需要什麼、一般使用者只需要什麼——再決定系統該長什麼樣子。</p>
+    <p data-lang-zh>下圖以課程簽到系統為例。</p>
+    <p data-lang-en>My strength is <strong>breaking down a vague problem</strong>. I start by <strong>designing around user roles</strong>. What does an administrator need to do? What does a regular user need? The answers shape the system.</p>
+    <p data-lang-en>The class attendance system below shows how I apply this approach.</p>
+    <div class="attendance-flow" data-lang-zh role="group" aria-labelledby="attendance-flow-title">
+  <h3 id="attendance-flow-title">課程簽到系統｜思考流程</h3>
+  <div class="box start">
+    <h4>現況</h4>
+    <p>簽到與請假資訊分散在不同人手上，要回頭確認某堂課的紀錄或某位學員的請假次數時，很難查核。</p>
+  </div>
+  <div class="arrow" aria-hidden="true">↓</div>
+  <ol class="branches" aria-label="從問題到設計決定">
+    <li class="branch">
+      <div class="box issue">
+        <h4>紀錄留在哪裡？</h4>
+        <p>過去缺少完整的簽到與請假紀錄。</p>
+      </div>
+      <div class="arrow" aria-hidden="true">↓</div>
+      <div class="box">
+        <span class="kicker">紀錄管理</span>
+        <h4>集中留存，方便查核</h4>
+        <p>將簽到與請假紀錄集中在同一份試算表，讓管理員可以回頭核對。</p>
+      </div>
+    </li>
+    <li class="branch">
+      <div class="box issue">
+        <h4>誰負責？誰需要操作？</h4>
+        <p>原先沒有指定管理幹部。學員與管理員需要完成的工作也不同。</p>
+      </div>
+      <div class="arrow" aria-hidden="true">↓</div>
+      <div class="box">
+        <span class="kicker">角色分工</span>
+        <h4>依工作分配功能</h4>
+        <p class="role"><strong>學員</strong><br>登入、簽到、請假。</p>
+        <p class="role"><strong>管理員</strong><br>管理課程、簽到與請假紀錄，以及學員帳號。</p>
+      </div>
+    </li>
+    <li class="branch">
+      <div class="box issue">
+        <h4>怎樣算一次請假？</h4>
+        <p>規定靠口頭傳達，請假次數的認定容易不一致。</p>
+      </div>
+      <div class="arrow" aria-hidden="true">↓</div>
+      <div class="box">
+        <span class="kicker">業務規則</span>
+        <h4>把認定條件寫進系統</h4>
+        <p>先定義哪些情況要計入請假次數，再讓後台依同一套規則判斷與計算。</p>
+      </div>
+    </li>
+  </ol>
+  <p class="stack">實作工具 · Google Apps Script ＋ Google Sheets</p>
+    </div>
+    <div class="attendance-flow" data-lang-en role="group" aria-labelledby="attendance-flow-title-en">
+  <h3 id="attendance-flow-title-en">Class Attendance System | A Workflow Design Example</h3>
+  <div class="box start">
+    <h4>Starting Point</h4>
+    <p>Different people held different attendance and leave records, making it hard to verify who attended a class or how many times a student had taken leave.</p>
+  </div>
+  <div class="arrow" aria-hidden="true">↓</div>
+  <ol class="branches" aria-label="From problems to design decisions">
+    <li class="branch">
+      <div class="box issue">
+        <h4>Where are records kept?</h4>
+        <p>There was no complete record of check-ins and leave.</p>
+      </div>
+      <div class="arrow" aria-hidden="true">↓</div>
+      <div class="box">
+        <span class="kicker">Record Management</span>
+        <h4>Keep records in one place</h4>
+        <p>Store check-ins and leave in one spreadsheet so administrators can review past records.</p>
+      </div>
+    </li>
+    <li class="branch">
+      <div class="box issue">
+        <h4>Who is responsible, and who needs access?</h4>
+        <p>No one had been assigned to manage the process. Students and administrators also had different tasks.</p>
+      </div>
+      <div class="arrow" aria-hidden="true">↓</div>
+      <div class="box">
+        <span class="kicker">User Roles</span>
+        <h4>Give each role the tools it needs</h4>
+        <p class="role"><strong>Students</strong><br>Sign in, check in, and request leave.</p>
+        <p class="role"><strong>Administrators</strong><br>Manage classes, attendance and leave records, and student accounts.</p>
+      </div>
+    </li>
+    <li class="branch">
+      <div class="box issue">
+        <h4>What counts as one leave occurrence?</h4>
+        <p>The rules were shared verbally, so people could count leave differently.</p>
+      </div>
+      <div class="arrow" aria-hidden="true">↓</div>
+      <div class="box">
+        <span class="kicker">Business Rules</span>
+        <h4>Apply the rules in the system</h4>
+        <p>Define which situations count toward the leave total, then apply those same rules when calculating it.</p>
+      </div>
+    </li>
+  </ol>
+  <p class="stack">Built with Google Apps Script and Google Sheets</p>
+    </div>
 
     <div data-lang-zh>
-      <p>我最擅長的不是把程式碼從零手敲出來，而是<strong>把一個模糊的問題拆解清楚</strong>：誰會用、他真正需要什麼、什麼該做、什麼不該做。我習慣從使用者的角色出發設計——管理員需要什麼、一般使用者只需要什麼——再決定系統該長什麼樣子。</p>
-      <p>實作上大量借助 AI 加速，面對 AI 的答案我會不斷追根究底，直到我讀得懂它產出的東西、判斷得了好壞、也可以修改不滿意的地方。哪個資料庫適合、規則放程式碼還是資料庫、要不要做帳號登入——這些決定是我做的，AI 協助我把決定快速變成成品。</p>
+
+      <p>實作上除了借助 AI 加速，在不斷追根究底的情況下 AI 也是一位好老師，直到我讀得懂它產出的東西、判斷得了好壞、也可以修改不滿意的地方。由我做抉擇，AI 協助我把決定變成成品。</p>
       <p>我相信好系統的標準不是功能最多，而是<strong>剛好解決問題</strong>，<br>很多時候「只做這個就夠了」比「什麼都要」更重要。</p>
     </div>
     <div data-lang-en>
-      <p>What I'm best at isn't writing code from a blank page — it's <strong>breaking a vague problem into something clear</strong>: who uses it, what they actually need, what to build, and what to leave out. I design from the user's role first — what an admin needs versus what an ordinary user needs — and let that shape the system.</p>
-      <p>For implementation I lean heavily on AI to move fast, but I don't just paste what it gives me — I keep digging until I can read it, judge whether it's any good, and change it. Which datastore fits, whether a rule belongs in code or the database, whether to build accounts at all — those decisions are mine. AI is the tool that turns them into a working product quickly.</p>
+      <p>AI helps me build faster, and it can be a good teacher when I keep asking how things work. I ask questions until I can read what it produces, judge its quality, and change what I’d like to improve. I make the decisions, and AI helps me turn them into a working product.</p>
       <p>I believe a good system isn't the one with the most features — it's the one that <strong>solves the problem and no more</strong>. Often, deciding what <em>not</em> to build is the harder and more important call.</p>
     </div>
   </div>
@@ -189,8 +308,8 @@
   <div class="wrap">
     <h2 data-lang-zh>主要專案</h2>
     <h2 data-lang-en>Featured projects</h2>
-    <div class="section-sub" data-lang-zh>三個各自展現不同的思考：業務規則、架構取捨、資安設計。</div>
-    <div class="section-sub" data-lang-en>Three projects, three kinds of thinking: business rules, architecture trade-offs, and security design.</div>
+    <div class="section-sub" data-lang-zh>三個各自展現不同的思考：<strong>業務規則、架構取捨、資安設計</strong>。</div>
+    <div class="section-sub" data-lang-en>Three projects, three kinds of thinking: <strong>business rules, architecture trade-offs, and security design</strong>.</div>
 
     <!-- Project 1: Attendance -->
     <div class="project">
@@ -224,12 +343,12 @@
 
       <div data-lang-zh>
         <div class="qa"><div class="q">為什麼做</div><div class="a">我有個大家庭，每次出遊都是我規劃的，其他人只要跟著走就好。因此要一直重複發布「今天去哪、誰坐哪台車、睡哪間房」太麻煩了。如果有一套系統，大家打開就看到最新資訊，一切都簡單了——以後跟朋友出去也能用。</div></div>
-        <div class="qa"><div class="q">遇到的問題 &amp; 怎麼解</div><div class="a">一開始每個區塊都是展開的，我自己用的時候發現每次都要一直往下滑太麻煩，就把區塊改成可折疊。後來又加了「點自己名字就標出你的房間和車」——這是當初沒想到、用了之後才發現能讓大家更快找到自己、也更有專屬感的設計。</div></div>
+        <div class="qa"><div class="q">怎麼想</div><div class="a">一開始每個區塊都是展開的，我自己用的時候發現每次都要一直往下滑太麻煩，就把區塊改成可折疊。後來又加了「點自己名字就標出你的房間和車」——這是當初沒想到、用了之後才發現能讓大家更快找到自己、也更有專屬感的設計。</div></div>
         <div class="qa"><div class="q">關鍵決策</div><div class="a">一開始就知道要上雲端（家人得在各自手機看到同一份資料），但開發時刻意先用本地端做，比較快速也簡單。因為把資料存取獨立成一層，之後把雲端疊上去幾乎不用改動畫面。考量後選擇不做帳號登入——管理麻煩、又要負保護家人帳號的資安責任，只需要讓每趟旅程用獨立連結分享當次畫面就夠了。</div></div>
       </div>
       <div data-lang-en>
         <div class="qa"><div class="q">Why</div><div class="a">I have a big family, and I'm always the one organizing trips while everyone follows along. Constantly re-announcing "where we're going, which car you're in, which room you're sleeping in" was a hassle. With one system, everyone just opens a link and sees the latest — and I can reuse it for trips with friends later.</div></div>
-        <div class="qa"><div class="q">A problem &amp; how I solved it</div><div class="a">At first every section was expanded, and using it myself I found the endless scrolling annoying — so I made the sections collapsible. Later I added "tap your own name to highlight your room and car" — something I hadn't planned, but that turned out to help everyone find themselves faster and feel a sense of "this is mine."</div></div>
+        <div class="qa"><div class="q">How I thought about it</div><div class="a">At first every section was expanded, and using it myself I found the endless scrolling annoying — so I made the sections collapsible. Later I added "tap your own name to highlight your room and car" — something I hadn't planned, but that turned out to help everyone find themselves faster and feel a sense of "this is mine."</div></div>
         <div class="qa"><div class="q">Key decisions</div><div class="a">I knew from the start it needed the cloud (family view the same data on their own phones), but I deliberately built on local storage first because it was simplest. By isolating data access into one layer, stacking the cloud on later required almost no change to the views. I also chose not to build accounts — they're a management burden and a security responsibility for family members' logins, and since this is just a display, a per-trip share link is enough.</div></div>
       </div>
       <div class="links">
@@ -321,8 +440,8 @@
 
 <footer>
   <div class="wrap">
-    <span data-lang-zh>用 HTML、CSS 與一點 JavaScript 手工打造 · 沒有框架</span>
-    <span data-lang-en>Handmade with HTML, CSS and a little JavaScript · no framework</span>
+    <span data-lang-zh>看見更多潛在的流程，解決不同的問題</span>
+    <span data-lang-en>I look for the workflows behind everyday problems and find ways to improve them.</span>
   </div>
 </footer>
 
